@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
 <meta charset="UTF-8">
@@ -651,16 +651,35 @@ body:has(.nav.nav-hero) #loginBtnFixed:hover {
 .business-card:hover::before { transform: scaleX(1); }
 
 .business-card-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: var(--radius-sm);
-  background: var(--surface-2);
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-md);
+  background: var(--surface-dark);
   display: flex;
   align-items: center;
   justify-content: center;
   margin-bottom: var(--space-md);
-  font-size: 1.25rem;
+  position: relative;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.04em;
 }
+/* 益影像 logo 图片适配 */
+img.business-card-icon {
+  object-fit: contain;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+
+
+
+
+
+
 
 .business-card h3 {
   font-size: var(--text-md);
@@ -1045,7 +1064,7 @@ body:has(.nav.nav-hero) #loginBtnFixed:hover {
   gap: var(--space-md);
 }
 .honors-grid.collapsed {
-  max-height: 920px;
+  max-height: 1100px;
   overflow: hidden;
 }
 
@@ -1222,6 +1241,28 @@ body:has(.nav.nav-hero) #loginBtnFixed:hover {
 
 .honor-modal-cert.no-cert .honor-modal-cert-placeholder { display: flex; }
 .honor-modal-cert.no-cert img { display: none; }
+
+.honor-modal-cert-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.45);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  transition: background 200ms;
+  z-index: 2;
+}
+.honor-modal-cert-nav:hover { background: rgba(0,0,0,0.7); }
+.honor-modal-cert-prev { left: 8px; }
+.honor-modal-cert-next { right: 8px; }
 
 .honor-modal-info {
   flex: 1;
@@ -1919,27 +1960,27 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
     <div class="business-grid">
       <div class="business-card reveal reveal-delay-1">
-        <div class="business-card-icon" style="font-family:var(--font-display);font-size:2.2rem;font-weight:700;letter-spacing:-0.02em;background:none;color:var(--accent);">公益影像</div>
+        <img src="img/logo-yiyx.png" alt="益影像" class="business-card-icon" style="padding: 4px">
         <h3 data-i18n="business_card1_title">自在公益影像</h3>
         <p data-i18n="business_card1_desc">公益项目纪录片、纪实短片。用镜头记录真实，以故事传递温暖，让每一份善意被世界看见。</p>
       </div>
       <div class="business-card reveal reveal-delay-2">
-        <div class="business-card-icon" style="font-family:var(--font-display);font-size:2.2rem;font-weight:700;letter-spacing:-0.02em;background:none;color:var(--accent);">好自在</div>
+        <img src="img/logo-haozi.png" alt="好自在" class="business-card-icon" style="padding: 4px">
         <h3 data-i18n="business_card2_title">好自在影视</h3>
         <p data-i18n="business_card2_desc">商业TVC、宣传片、品牌故事。以电影级制作水准为品牌注入灵魂，让商业传播更有温度。</p>
       </div>
       <div class="business-card reveal reveal-delay-3">
-        <div class="business-card-icon" style="font-family:var(--font-display);font-size:2.2rem;font-weight:700;letter-spacing:-0.02em;background:none;color:var(--accent);">视界</div>
+        <img src="img/logo-shijie.png" alt="另一个视界" class="business-card-icon">
         <h3 data-i18n="business_card3_title">另一个视界</h3>
         <p data-i18n="business_card3_desc">VR赋能科技板块。360°全景、交互体验、沉浸叙事，用前沿科技打开善因传播的无限可能。</p>
       </div>
       <div class="business-card reveal reveal-delay-4">
-        <div class="business-card-icon" style="font-family:var(--font-display);font-size:2.2rem;font-weight:700;letter-spacing:-0.02em;background:none;color:var(--accent);">MCN</div>
+        <img src="img/logo-mcn.png" alt="自在MCN" class="business-card-icon">
         <h3 data-i18n="business_card4_title">自在MCN</h3>
         <p data-i18n="business_card4_desc">全国首个公益MCN。垂直于公益项目的短视频运营制作，让善意在数字时代裂变式传播。</p>
       </div>
       <div class="business-card reveal reveal-delay-5">
-        <div class="business-card-icon" style="font-family:var(--font-display);font-size:2.2rem;font-weight:700;letter-spacing:-0.02em;background:none;color:var(--accent);">CLAP</div>
+        <img src="img/logo-clap.png" alt="CLAP" class="business-card-icon">
         <h3 data-i18n="business_card5_title">CLAP品牌营销</h3>
         <p data-i18n="business_card5_desc">整案营销助力品牌传播。从品牌全案策划到精准投放，记录美好故事，凝聚向善力量。</p>
       </div>
@@ -2339,6 +2380,8 @@ document.addEventListener('DOMContentLoaded', function() {
       <div class="honor-modal-cert">
         <img id="honorModalImg" src="" alt="" onerror="this.parentElement.classList.add('no-cert')">
         <div class="honor-modal-cert-placeholder" data-i18n="honors_no_cert">奖状图片整理中</div>
+        <button class="honor-modal-cert-nav honor-modal-cert-prev" onclick="showCert(-1)" aria-label="上一张" style="display:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></button>
+        <button class="honor-modal-cert-nav honor-modal-cert-next" onclick="showCert(1)" aria-label="下一张" style="display:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></button>
       </div>
       <div class="honor-modal-info">
         <h3 class="honor-modal-award" id="honorModalAward"></h3>
@@ -3090,7 +3133,7 @@ document.addEventListener('DOMContentLoaded', function() {
   /* ============================================
      Honors & Awards
      ============================================ */
-  const honorsData = [{"year":"","festival":"第18届北京大学生电影节短片竞赛单元","work":"《花儿哪里去了》","award":"评委会特别奖","attribution":"苏家铭","org":""},{"year":"","festival":"2016国家网信办首届“益言益行”全国公益广告大赛","work":"《棋局》","award":"一等奖","attribution":"苏家铭","org":""},{"year":"2009年","festival":"南方多媒短片节纪录片单元","work":"《吃铁的人》","award":"纪录片金奖","attribution":"苏家铭","org":"广东南方广播影视传媒集团 / 广东南方电视台 / 南方多媒短片节执行委员会"},{"year":"2011年","festival":"上海国际电影节 手机电影节","work":"《花儿哪里去了》","award":"最佳短片, 最佳纪录片","attribution":"苏家铭, 苏家铭","org":""},{"year":"2012年","festival":"壹基金公益影像节","work":"《俺爸俺妈》","award":"示范片","attribution":"苏家铭","org":""},{"year":"2017年","festival":"首届西湖青年纪录片论坛","work":"《甜》","award":"入选首届西湖青年纪录片论坛作品展映单元","attribution":"苏家铭","org":"中国人类学民族学研究会民族影视与影视人类学专业委员会"},{"year":"2017年","festival":"第七届 光影纪年-中国纪录片学院奖","work":"《姐妹》","award":"入围作品","attribution":"杭州市西湖区自在公益影像传播发展中心","org":"中国传媒大学 / 中国纪录片研究中心"},{"year":"2017年","festival":"首届公益视频短片大赛","work":"《甜》","award":"二等奖","attribution":"苏家铭, 苏家铭","org":"中共浙江省委宣传部 / 浙江省文明办 / 浙江省新闻出版广电局 / 浙江广播电视集团"},{"year":"2017年","festival":"首届公益视频短片大赛","work":"《棋局》","award":"三等奖","attribution":"苏家铭","org":"中共浙江省委宣传部 / 浙江省文明办 / 浙江省新闻出版广电局 / 浙江广播电视集团"},{"year":"2017年","festival":"2017中国公益映像节","work":"《爱要好好说》","award":"优秀展映影片","attribution":"归属客户","org":""},{"year":"2017年","festival":"浙江省公益短片大赛","work":"《爱要好好说》","award":"二等奖","attribution":"杭州自在空间文化艺术有限公司","org":"浙江电视台教育科技频道 / 浙江新蓝网络传媒有限公司"},{"year":"2018年","festival":"第二届公益视频短片大赛","work":"《暖城》","award":"三等奖","attribution":"苏家铭","org":""},{"year":"2018年","festival":"文化精品工程","work":"《亲情家书》","award":"编入杭州文创产业发展报告","attribution":"","org":""},{"year":"2018年","festival":"2018中国梦（浙江）网络视频大赛","work":"《俺爸俺妈》","award":"二等奖","attribution":"杭州自在空间文化艺术有限公司, 杭州市西湖区自在公益影像传播发展中心","org":"中共浙江省委宣传部 / 浙江省广播电视局 / 浙江广播电视集团"},{"year":"2018年","festival":"2018中国梦（浙江）网络视频大赛","work":"《创变者·魏文锋》","award":"“最美浙江人”微纪录片三等奖","attribution":"杭州市西湖区自在公益影像传播发展中心, 杭州自在空间文化艺术有限公司","org":"中共浙江省委宣传部 / 浙江省广播电视局 / 浙江广播电视集团"},{"year":"2018年","festival":"2018中国梦（浙江）网络视频大赛","work":"《保护环境拒绝随手乱丢垃圾》","award":"最佳手机短视频","attribution":"杭州自在空间文化艺术有限公司","org":"中共浙江省委宣传部 / 浙江省广播电视局 / 浙江广播电视集团"},{"year":"2018年","festival":"第四届上海公益微电影节","work":"《姐妹》","award":"最佳公益影片二等奖","attribution":"杭州自在空间文化艺术有限公司, 杭州自在空间文化艺术有限公司","org":"上海市慈善基金会 / 上海电影(集团)有限公司 / 第一财经 / 第四届上海公益微电影节组委会"},{"year":"2018年","festival":"第四届上海公益微电影节","work":"《蒙古心弦》","award":"最佳公益导演奖","attribution":"杭州自在空间文化艺术有限公司, 杭州自在空间文化艺术有限公司","org":"上海市慈善基金会 / 上海电影(集团)有限公司 / 第一财经 / 第四届上海公益微电影节组委会"},{"year":"2018年","festival":"第四届上海公益微电影节","work":"《俺爸俺妈》","award":"优秀公益作品奖","attribution":"杭州自在空间文化艺术有限公司, 杭州自在空间文化艺术有限公司","org":"上海市慈善基金会 / 上海电影(集团)有限公司 / 第一财经 / 第四届上海公益微电影节组委会"},{"year":"2018年","festival":"第四届上海公益微电影节","work":"《THIS IS MOM》（春晖妈妈）","award":"入围奖","attribution":"杭州自在空间文化艺术有限公司, 杭州自在空间文化艺术有限公司","org":"上海市慈善基金会 / 上海电影(集团)有限公司 / 第一财经 / 第四届上海公益微电影节组委会"},{"year":"2018年","festival":"第四届上海公益微电影节","work":"《是光 大山的孩子会写诗》","award":"入围奖","attribution":"杭州自在空间文化艺术有限公司","org":"上海市慈善基金会 / 上海电影(集团)有限公司 / 第一财经 / 第四届上海公益微电影节组委会"},{"year":"2019年","festival":"2018年度公益映像奖暨第八届中国公益节","work":"《移动光明行》（《再·见》）","award":"入围奖","attribution":"归属客户","org":""},{"year":"2019年","festival":"#我的捐赠故事#","work":"《移动光明行》（《再·见》）","award":"全国30强，并获入围奖","attribution":"杭州自在空间文化艺术有限公司","org":"广州市同道公益发展中心 / 比尔及梅琳达.盖茨基金会"},{"year":"2019年","festival":"乙亥年第五届“根亲中国”微电影大赛","work":"《姐妹》","award":"十佳作品","attribution":"杭州自在空间文化艺术有限公司","org":"“根亲中国”微电影大赛组委会"},{"year":"2019年","festival":"人民日报举办的“我与中国”全球短视频大赛","work":"《大山里的心愿》","award":"优秀奖","attribution":"归属客户","org":""},{"year":"2019年","festival":"2019新创视界创新创业大赛","work":"《另一个世界-VR+公益，科技向善》","award":"潜力奖","attribution":"无明确归属","org":""},{"year":"2019年","festival":"公益之申","work":"《光明电池》","award":"2019年度十佳公益故事","attribution":"归属客户","org":""},{"year":"2019年","festival":"中国公益映像节","work":"《我不是药神，我是陆勇》","award":"企业类入围作品奖","attribution":"杭州自在空间文化艺术有限公司, 归属客户","org":"中国公益慈善项目交流展示会组委会办公室 / 深圳市关爱行动组委会办公室"},{"year":"2019年","festival":"中国公益映像节","work":"《大山里的心愿》","award":"企业类入围作品奖","attribution":"归属客户","org":"中国公益慈善项目交流展示会组委会办公室 / 深圳市关爱行动组委会办公室"},{"year":"2019年","festival":"第五届上海公益微电影节","work":"《光明电池》","award":"优秀公益作品","attribution":"杭州自在空间文化艺术有限公司, 杭州自在空间文化艺术有限公司","org":"上海市慈善基金会 / 上海电影(集团)有限公司 / 第一财经 / 第五届上海公益微电影节组委会"},{"year":"2019年","festival":"第五届上海公益微电影节","work":"《会飞的盒子》","award":"最佳公益摄像奖","attribution":"杭州自在空间文化艺术有限公司, 杭州自在空间文化艺术有限公司","org":"上海市慈善基金会 / 上海电影(集团)有限公司 / 第一财经 / 第五届上海公益微电影节组委会"},{"year":"2019年","festival":"第五届上海公益微电影节","work":"《心声》","award":"优秀公益作品","attribution":"杭州自在空间文化艺术有限公司","org":"上海市慈善基金会 / 上海电影(集团)有限公司 / 第一财经 / 第五届上海公益微电影节组委会"},{"year":"2019年","festival":"2019中国梦（浙江）网络视频大赛","work":"《光明电池》","award":"最佳短视频奖","attribution":"杭州自在空间文化艺术有限公司","org":"中共浙江省委宣传部 / 中共浙江省委网络安全和信息化委员会办公室 / 浙江省广播电视局 / 浙江广播电视集团"},{"year":"2019年","festival":"慈善文化传播大赛","work":"《光明电池》","award":"一等奖","attribution":"苏家铭, 苏家铭","org":"杭州市慈善传播作品征集暨 / 公益活动策册定获评审委员会"},{"year":"2019年","festival":"慈善文化传播大赛","work":"《我和花儿的捐赠故事》","award":"优秀奖","attribution":"苏家铭","org":"杭州市慈善传播作品征集暨 / 公益活动策册定获评审委员会"},{"year":"2019年","festival":"厦门Hishorts!短片大赛","work":"《亲情家书》之吴彦杰篇","award":"入围奖","attribution":"陈思雨","org":""},{"year":"2020年","festival":"第九届中国公益节","work":"《光明电池》","award":"2019年度公益映像奖","attribution":"无明确归属, 无明确归属","org":""},{"year":"2020年","festival":"第九届中国公益节","work":"《心声》","award":"2019年度公益映像奖","attribution":"无明确归属, 无明确归属","org":""},{"year":"2020年","festival":"第九届中国公益节","work":"《传承》","award":"2019年度公益映像奖","attribution":"无明确归属","org":""},{"year":"2020年","festival":"庚子年第六届“根亲中国”微电影网络大赛","work":"《爱，未曾遗忘》（丁香医生）","award":"优秀作品奖","attribution":"杭州市西湖区自在公益影像传播发展中心","org":"“根亲中国”微电影大赛组委会"},{"year":"2020年","festival":"第二届#我的捐赠故事#","work":"《我不是药神，我是陆勇》","award":"二等奖","attribution":"归属客户, 杭州市西湖区自在公益影像传播发展中心","org":"广州市同道公益发展中心 / 比尔及梅琳达.盖茨基金会"},{"year":"2020年","festival":"第二届#我的捐赠故事#","work":"《俺爸俺妈》","award":"入围奖","attribution":"杭州市西湖区自在公益影像传播发展中心, 杭州市西湖区自在公益影像传播发展中心","org":"广州市同道公益发展中心 / 比尔及梅琳达.盖茨基金会"},{"year":"2020年","festival":"第二届#我的捐赠故事#","work":"《会飞的盒子》","award":"入围奖","attribution":"杭州市西湖区自在公益影像传播发展中心, 杭州自在空间文化艺术有限公司","org":"广州市同道公益发展中心 / 比尔及梅琳达.盖茨基金会"},{"year":"2020年","festival":"第二届#我的捐赠故事#","work":"《创变者·Mantra》","award":"入围奖","attribution":"杭州自在空间文化艺术有限公司, 归属客户","org":"广州市同道公益发展中心 / 比尔及梅琳达.盖茨基金会"},{"year":"2020年","festival":"第二届#我的捐赠故事#","work":"《心声》","award":"入围奖","attribution":"归属客户, 归属客户","org":"广州市同道公益发展中心 / 比尔及梅琳达.盖茨基金会"},{"year":"2020年","festival":"第二届#我的捐赠故事#","work":"《再见，老师》","award":"入围奖","attribution":"归属客户, 归属客户","org":"广州市同道公益发展中心 / 比尔及梅琳达.盖茨基金会"},{"year":"2020年","festival":"第二届#我的捐赠故事#","work":"《爱，未曾遗忘》（丁香医生）","award":"入围奖","attribution":"归属客户, 归属客户","org":"广州市同道公益发展中心 / 比尔及梅琳达.盖茨基金会"},{"year":"2020年","festival":"第二届#我的捐赠故事#","work":"《亲情家书》之吴晓彤篇","award":"入围奖","attribution":"归属客户, 杭州市西湖区自在公益影像传播发展中心","org":"广州市同道公益发展中心 / 比尔及梅琳达.盖茨基金会"},{"year":"2020年","festival":"第二届#我的捐赠故事#","work":"《是光 大山的孩子会写诗》","award":"入围奖","attribution":"杭州市西湖区自在公益影像传播发展中心, 归属客户","org":"广州市同道公益发展中心 / 比尔及梅琳达.盖茨基金会"},{"year":"2020年","festival":"第二届#我的捐赠故事#","work":"《明天的微笑》","award":"入围奖","attribution":"归属客户, 归属客户","org":"广州市同道公益发展中心 / 比尔及梅琳达.盖茨基金会"},{"year":"2020年","festival":"第二届#我的捐赠故事#","work":"《92路》","award":"入围奖","attribution":"归属客户","org":"广州市同道公益发展中心 / 比尔及梅琳达.盖茨基金会"},{"year":"2020年","festival":"威尼斯国际电影节","work":"《我生命的60秒》VR纪录片《余生一日》","award":"参与部分拍摄","attribution":"无明确归属","org":""},{"year":"2020年","festival":"We爱·两岸青年短片大赛","work":"《光明电池》","award":"入围证书","attribution":"汤增辉","org":"We爱·第四届两岸青年短共大赛组委会"},{"year":"2020年","festival":"腾讯“我是创益人”大赛","work":"《240秒》","award":"原力组，创益突破奖","attribution":"归属客户, 杭州自在空间文化艺术有限公司","org":"腾讯基金会 / 腾讯广告"},{"year":"2020年","festival":"腾讯“我是创益人”大赛","work":"《星空漫游者》","award":"创意组，全国50强，最佳创意奖, 年度用户最喜爱公益项目奖","attribution":"杭州自在空间文化艺术有限公司, 杭州自在空间文化艺术有限公司","org":"腾讯基金会 / 腾讯广告"},{"year":"2020年","festival":"“盛世钱塘，幸福杭州”短视频大赛","work":"《生物多样性》","award":"50强","attribution":"无明确归属, 无明确归属","org":"杭州市电影电视家协会"},{"year":"2020年","festival":"“盛世钱塘，幸福杭州”短视频大赛","work":"《像你一样，不一样》","award":"50强","attribution":"无明确归属","org":"杭州市电影电视家协会"},{"year":"2020年","festival":"第六届上海公益微电影节","work":"《像你一样，不一样》","award":"最佳公益短视频一等奖","attribution":"杭州市西湖区自在公益影像传播发展中心, 杭州自在空间文化艺术有限公司","org":"上海市慈善基金会 / 上海电影(集团)有限公司 / 第一财经 / 第六届上海公益微电影节组委会"},{"year":"2020年","festival":"第六届上海公益微电影节","work":"《梦守护》","award":"最佳公益短视频二等奖","attribution":"杭州自在空间文化艺术有限公司, 杭州市西湖区自在公益影像传播发展中心","org":"上海市慈善基金会 / 上海电影(集团)有限公司 / 第一财经 / 第六届上海公益微电影节组委会"},{"year":"2020年","festival":"第六届上海公益微电影节","work":"《亲亲禾苗，营养一餐》","award":"最佳公益微电影二等奖","attribution":"杭州市西湖区自在公益影像传播发展中心, 杭州自在空间文化艺术有限公司","org":"上海市慈善基金会 / 上海电影(集团)有限公司 / 第一财经 / 第六届上海公益微电影节组委会"}];
+  const honorsData = [{"year":"2009年","festival":"南方多媒短片节纪录片单元","work":"《吃铁的人》","award":"纪录片金奖","attribution":"","org":"广东南方广播影视传媒集团 / 广东南方电视台 / 南方多媒短片节执行委员会"},{"year":"2011年","festival":"上海国际电影节 手机电影节","work":"《花儿哪里去了》","award":"最佳短片, 最佳纪录片","attribution":"","org":""},{"year":"2017年","festival":"首届西湖青年纪录片论坛","work":"《甜》","award":"入选首届西湖青年纪录片论坛作品展映单元","attribution":"","org":"中国人类学民族学研究会民族影视与影视人类学专业委员会"},{"year":"2017年","festival":"第七届 光影纪年-中国纪录片学院奖","work":"《姐妹》","award":"入围作品","attribution":"","org":"中国传媒大学 / 中国纪录片研究中心"},{"year":"2017年","festival":"首届公益视频短片大赛","work":"《甜》","award":"二等奖","attribution":"","org":"中共浙江省委宣传部 / 浙江省文明办 / 浙江省新闻出版广电局 / 浙江广播电视集团"},{"year":"2017年","festival":"首届公益视频短片大赛","work":"《棋局》","award":"三等奖","attribution":"","org":"中共浙江省委宣传部 / 浙江省文明办 / 浙江省新闻出版广电局 / 浙江广播电视集团"},{"year":"2018年","festival":"第二届公益视频短片大赛","work":"《暖城》","award":"三等奖","attribution":"","org":""},{"year":"2018年","festival":"2018中国梦（浙江）网络视频大赛","work":"《俺爸俺妈》","award":"二等奖","attribution":"","org":"中共浙江省委宣传部 / 浙江省广播电视局 / 浙江广播电视集团"},{"year":"2018年","festival":"2018中国梦（浙江）网络视频大赛","work":"《创变者·魏文锋》","award":"“最美浙江人”微纪录片三等奖","attribution":"","org":"中共浙江省委宣传部 / 浙江省广播电视局 / 浙江广播电视集团"},{"year":"2018年","festival":"2018中国梦（浙江）网络视频大赛","work":"《保护环境拒绝随手乱丢垃圾》","award":"最佳手机短视频","attribution":"","org":"中共浙江省委宣传部 / 浙江省广播电视局 / 浙江广播电视集团"},{"year":"2018年","festival":"第四届上海公益微电影节","work":"《姐妹》","award":"最佳公益影片二等奖","attribution":"","org":"上海市慈善基金会 / 上海电影(集团)有限公司 / 第一财经 / 第四届上海公益微电影节组委会"},{"year":"2018年","festival":"第四届上海公益微电影节","work":"《蒙古心弦》","award":"最佳公益导演奖","attribution":"","org":"上海市慈善基金会 / 上海电影(集团)有限公司 / 第一财经 / 第四届上海公益微电影节组委会"},{"year":"2018年","festival":"第四届上海公益微电影节","work":"《俺爸俺妈》","award":"优秀公益作品奖","attribution":"","org":"上海市慈善基金会 / 上海电影(集团)有限公司 / 第一财经 / 第四届上海公益微电影节组委会"},{"year":"2018年","festival":"第四届上海公益微电影节","work":"《THIS IS MOM》（春晖妈妈）","award":"入围奖","attribution":"","org":"上海市慈善基金会 / 上海电影(集团)有限公司 / 第一财经 / 第四届上海公益微电影节组委会"},{"year":"2018年","festival":"第四届上海公益微电影节","work":"《是光 大山的孩子会写诗》","award":"入围奖","attribution":"","org":"上海市慈善基金会 / 上海电影(集团)有限公司 / 第一财经 / 第四届上海公益微电影节组委会"},{"year":"2019年","festival":"#我的捐赠故事#","work":"《移动光明行》（《再·见》）","award":"全国30强，并获入围奖","attribution":"","org":"广州市同道公益发展中心 / 比尔及梅琳达.盖茨基金会"},{"year":"2019年","festival":"乙亥年第五届“根亲中国”微电影大赛","work":"《姐妹》","award":"十佳作品","attribution":"","org":"“根亲中国”微电影大赛组委会"},{"year":"2019年","festival":"2019新创视界创新创业大赛","work":"《另一个世界-VR+公益，科技向善》","award":"潜力奖","attribution":"","org":""},{"year":"2019年","festival":"中国公益映像节","work":"《我不是药神，我是陆勇》","award":"企业类入围作品奖","attribution":"","org":"中国公益慈善项目交流展示会组委会办公室 / 深圳市关爱行动组委会办公室"},{"year":"2019年","festival":"第五届上海公益微电影节","work":"《光明电池》","award":"优秀公益作品","attribution":"","org":"上海市慈善基金会 / 上海电影(集团)有限公司 / 第一财经 / 第五届上海公益微电影节组委会"},{"year":"2019年","festival":"第五届上海公益微电影节","work":"《会飞的盒子》","award":"最佳公益摄像奖","attribution":"","org":"上海市慈善基金会 / 上海电影(集团)有限公司 / 第一财经 / 第五届上海公益微电影节组委会"},{"year":"2019年","festival":"第五届上海公益微电影节","work":"《心声》","award":"优秀公益作品","attribution":"","org":"上海市慈善基金会 / 上海电影(集团)有限公司 / 第一财经 / 第五届上海公益微电影节组委会"},{"year":"2019年","festival":"2019中国梦（浙江）网络视频大赛","work":"《光明电池》","award":"最佳短视频奖","attribution":"","org":"中共浙江省委宣传部 / 中共浙江省委网络安全和信息化委员会办公室 / 浙江省广播电视局 / 浙江广播电视集团"},{"year":"2019年","festival":"慈善文化传播大赛","work":"《光明电池》","award":"一等奖","attribution":"","org":"杭州市慈善传播作品征集暨 / 公益活动策册定获评审委员会"},{"year":"2019年","festival":"慈善文化传播大赛","work":"《我和花儿的捐赠故事》","award":"优秀奖","attribution":"","org":"杭州市慈善传播作品征集暨 / 公益活动策册定获评审委员会"},{"year":"2020年","festival":"第九届中国公益节","work":"《光明电池》","award":"2019年度公益映像奖","attribution":"","org":""},{"year":"2020年","festival":"第九届中国公益节","work":"《心声》","award":"2019年度公益映像奖","attribution":"","org":""},{"year":"2020年","festival":"第九届中国公益节","work":"《传承》","award":"2019年度公益映像奖","attribution":"","org":""},{"year":"2020年","festival":"庚子年第六届“根亲中国”微电影网络大赛","work":"《爱，未曾遗忘》（丁香医生）","award":"优秀作品奖","attribution":"","org":"“根亲中国”微电影大赛组委会"},{"year":"2020年","festival":"第二届#我的捐赠故事#","work":"《我不是药神，我是陆勇》","award":"二等奖","attribution":"","org":"广州市同道公益发展中心 / 比尔及梅琳达.盖茨基金会"},{"year":"2020年","festival":"第二届#我的捐赠故事#","work":"《俺爸俺妈》","award":"入围奖","attribution":"","org":"广州市同道公益发展中心 / 比尔及梅琳达.盖茨基金会"},{"year":"2020年","festival":"第二届#我的捐赠故事#","work":"《会飞的盒子》","award":"入围奖","attribution":"","org":"广州市同道公益发展中心 / 比尔及梅琳达.盖茨基金会"},{"year":"2020年","festival":"第二届#我的捐赠故事#","work":"《创变者·Mantra》","award":"入围奖","attribution":"","org":"广州市同道公益发展中心 / 比尔及梅琳达.盖茨基金会"},{"year":"2020年","festival":"We爱·两岸青年短片大赛","work":"《光明电池》","award":"入围证书","attribution":"","org":"We爱·第四届两岸青年短共大赛组委会"},{"year":"2020年","festival":"腾讯“我是创益人”大赛","work":"《240秒》","award":"原力组，创益突破奖","attribution":"","org":"腾讯基金会 / 腾讯广告"},{"year":"2020年","festival":"腾讯“我是创益人”大赛","work":"《星空漫游者》","award":"创意组，全国50强，最佳创意奖, 年度用户最喜爱公益项目奖","attribution":"","org":"腾讯基金会 / 腾讯广告"},{"year":"2020年","festival":"“盛世钱塘，幸福杭州”短视频大赛","work":"《生物多样性》","award":"50强","attribution":"","org":"杭州市电影电视家协会"},{"year":"2020年","festival":"“盛世钱塘，幸福杭州”短视频大赛","work":"《像你一样，不一样》","award":"50强","attribution":"","org":"杭州市电影电视家协会"},{"year":"2020年","festival":"第六届上海公益微电影节","work":"《像你一样，不一样》","award":"最佳公益短视频一等奖","attribution":"","org":"上海市慈善基金会 / 上海电影(集团)有限公司 / 第一财经 / 第六届上海公益微电影节组委会"},{"year":"2020年","festival":"第六届上海公益微电影节","work":"《梦守护》","award":"最佳公益短视频二等奖","attribution":"","org":"上海市慈善基金会 / 上海电影(集团)有限公司 / 第一财经 / 第六届上海公益微电影节组委会"},{"year":"2020年","festival":"第六届上海公益微电影节","work":"《亲亲禾苗，营养一餐》","award":"最佳公益微电影二等奖","attribution":"","org":"上海市慈善基金会 / 上海电影(集团)有限公司 / 第一财经 / 第六届上海公益微电影节组委会"}];
 
   const honorsGrid = document.getElementById('honorsGrid');
   const honorModal = document.getElementById('honorModal');
@@ -3145,16 +3188,45 @@ document.addEventListener('DOMContentLoaded', function() {
     if (idx < 0 || idx >= honorsData.length) return;
     const h = honorsData[idx];
 
-    // Show certificate image if available from Excel extraction
-    const certPath = (typeof honorCertMap !== 'undefined') ? honorCertMap[idx] : undefined;
-    if (certPath) {
-      honorModalImg.src = certPath;
+    // Show certificate image(s) — supports single string or array
+    var certRaw = (typeof honorCertMap !== 'undefined') ? honorCertMap[idx] : undefined;
+    var certPaths = Array.isArray(certRaw) ? certRaw : (certRaw ? [certRaw] : []);
+    var certIndex = 0; // current image index for multi-image entries
+
+    window.showCert = function(step) {
+      certIndex = (certIndex + step + certPaths.length) % certPaths.length;
+      honorModalImg.src = certPaths[certIndex];
       honorModalImg.onerror = function() { this.style.display = 'none'; };
       honorModalImg.style.display = '';
+      updateCertNav();
+    };
+
+    function updateCertNav() {
+      var prev = document.querySelector('.honor-modal-cert-prev');
+      var next = document.querySelector('.honor-modal-cert-next');
+      if (certPaths.length > 1) {
+        if (prev) prev.style.display = '';
+        if (next) next.style.display = '';
+      } else {
+        if (prev) prev.style.display = 'none';
+        if (next) next.style.display = 'none';
+      }
+    }
+
+    if (certPaths.length > 0) {
+      honorModalImg.src = certPaths[0];
+      honorModalImg.onerror = function() { this.style.display = 'none'; };
+      honorModalImg.style.display = '';
+      certIndex = 0;
       document.querySelector('.honor-modal-cert').classList.remove('no-cert');
+      updateCertNav();
     } else {
       honorModalImg.src = '';
       honorModalImg.style.display = 'none';
+      var prev = document.querySelector('.honor-modal-cert-prev');
+      var next = document.querySelector('.honor-modal-cert-next');
+      if (prev) prev.style.display = 'none';
+      if (next) next.style.display = 'none';
       document.querySelector('.honor-modal-cert').classList.add('no-cert');
     }
 
@@ -3163,12 +3235,7 @@ document.addEventListener('DOMContentLoaded', function() {
     honorModalFestival.textContent = h.festival;
     honorModalWork.textContent = h.work;
 
-    if (h.attribution) {
-      honorModalAttribution.textContent = h.attribution;
-      honorModalAttributionWrap.style.display = 'flex';
-    } else {
-      honorModalAttributionWrap.style.display = 'none';
-    }
+    honorModalAttributionWrap.style.display = 'none';
 
     if (h.org) {
       honorModalOrg.textContent = h.org;
@@ -3178,7 +3245,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     // Force cert placeholder state if no cert
-    if (!certPath) {
+    if (certPaths.length === 0) {
       document.querySelector('.honor-modal-cert').classList.add('no-cert');
     }
 
