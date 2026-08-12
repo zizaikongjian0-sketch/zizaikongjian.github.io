@@ -1,0 +1,64 @@
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 2331)
+Traceback (most recent call last):
+  File "C:\Program Files\Tencent\Marvis\MarvisAgent\1.0.1100.403\runtime\python311\Lib\socketserver.py", line 317, in _handle_request_noblock
+    self.process_request(request, client_address)
+  File "C:\Program Files\Tencent\Marvis\MarvisAgent\1.0.1100.403\runtime\python311\Lib\socketserver.py", line 348, in process_request
+    self.finish_request(request, client_address)
+  File "C:\Program Files\Tencent\Marvis\MarvisAgent\1.0.1100.403\runtime\python311\Lib\socketserver.py", line 361, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\mshahadot602-hub.github.io\server_graveyard.py", line 28, in __init__
+    super().__init__(*args, directory=ROOT, **kwargs)
+  File "C:\Program Files\Tencent\Marvis\MarvisAgent\1.0.1100.403\runtime\python311\Lib\http\server.py", line 671, in __init__
+    super().__init__(*args, **kwargs)
+  File "C:\Program Files\Tencent\Marvis\MarvisAgent\1.0.1100.403\runtime\python311\Lib\socketserver.py", line 755, in __init__
+    self.handle()
+  File "C:\Program Files\Tencent\Marvis\MarvisAgent\1.0.1100.403\runtime\python311\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Program Files\Tencent\Marvis\MarvisAgent\1.0.1100.403\runtime\python311\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\mshahadot602-hub.github.io\server_graveyard.py", line 34, in do_GET
+    self._send_json(data)
+  File "C:\mshahadot602-hub.github.io\server_graveyard.py", line 80, in _send_json
+    self.send_response(code)
+  File "C:\Program Files\Tencent\Marvis\MarvisAgent\1.0.1100.403\runtime\python311\Lib\http\server.py", line 501, in send_response
+    self.log_request(code)
+  File "C:\Program Files\Tencent\Marvis\MarvisAgent\1.0.1100.403\runtime\python311\Lib\http\server.py", line 553, in log_request
+    self.log_message('"%s" %s %s',
+  File "C:\mshahadot602-hub.github.io\server_graveyard.py", line 97, in log_message
+    sys.stdout.write("[API] %s\n" % (args[0] % args[1:]))
+                                     ~~~~~~~~^~~~~~~~~~
+TypeError: not all arguments converted during string formatting
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 2347)
+Traceback (most recent call last):
+  File "C:\Program Files\Tencent\Marvis\MarvisAgent\1.0.1100.403\runtime\python311\Lib\socketserver.py", line 317, in _handle_request_noblock
+    self.process_request(request, client_address)
+  File "C:\Program Files\Tencent\Marvis\MarvisAgent\1.0.1100.403\runtime\python311\Lib\socketserver.py", line 348, in process_request
+    self.finish_request(request, client_address)
+  File "C:\Program Files\Tencent\Marvis\MarvisAgent\1.0.1100.403\runtime\python311\Lib\socketserver.py", line 361, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\mshahadot602-hub.github.io\server_graveyard.py", line 28, in __init__
+    super().__init__(*args, directory=ROOT, **kwargs)
+  File "C:\Program Files\Tencent\Marvis\MarvisAgent\1.0.1100.403\runtime\python311\Lib\http\server.py", line 671, in __init__
+    super().__init__(*args, **kwargs)
+  File "C:\Program Files\Tencent\Marvis\MarvisAgent\1.0.1100.403\runtime\python311\Lib\socketserver.py", line 755, in __init__
+    self.handle()
+  File "C:\Program Files\Tencent\Marvis\MarvisAgent\1.0.1100.403\runtime\python311\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Program Files\Tencent\Marvis\MarvisAgent\1.0.1100.403\runtime\python311\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\mshahadot602-hub.github.io\server_graveyard.py", line 34, in do_GET
+    self._send_json(data)
+  File "C:\mshahadot602-hub.github.io\server_graveyard.py", line 80, in _send_json
+    self.send_response(code)
+  File "C:\Program Files\Tencent\Marvis\MarvisAgent\1.0.1100.403\runtime\python311\Lib\http\server.py", line 501, in send_response
+    self.log_request(code)
+  File "C:\Program Files\Tencent\Marvis\MarvisAgent\1.0.1100.403\runtime\python311\Lib\http\server.py", line 553, in log_request
+    self.log_message('"%s" %s %s',
+  File "C:\mshahadot602-hub.github.io\server_graveyard.py", line 97, in log_message
+    sys.stdout.write("[API] %s\n" % (args[0] % args[1:]))
+                                     ~~~~~~~~^~~~~~~~~~
+TypeError: not all arguments converted during string formatting
+----------------------------------------

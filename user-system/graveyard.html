@@ -514,17 +514,29 @@ body::after {
   }
 })();
 
-const STORAGE_KEY = 'graveyard_clients';
+const API_BASE = '/api/graveyard';
 
-function loadClients() {
+async function loadClients() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : [];
+    const resp = await fetch(API_BASE);
+    return resp.ok ? await resp.json() : [];
   } catch { return []; }
 }
 
-function saveClients(clients) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(clients));
+async function saveClient(entry) {
+  try {
+    await fetch(API_BASE, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(entry)
+    });
+  } catch(e) { console.error('保存失败:', e); }
+}
+
+async function removeClient(index) {
+  try {
+    await fetch(API_BASE + '/' + index, { method: 'DELETE' });
+  } catch(e) { console.error('删除失败:', e); }
 }
 
 function showToast(msg) {
@@ -570,8 +582,8 @@ function formatDate() {
   return `${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`;
 }
 
-function renderAll() {
-  const clients = loadClients();
+async function renderAll() {
+  const clients = await loadClients();
   const graveyard = document.getElementById('graveyard');
   const countEl = document.getElementById('countDisplay');
 
@@ -594,7 +606,7 @@ function renderAll() {
   });
 }
 
-function addClient() {
+async function addClient() {
   const nameInput = document.getElementById('nameInput');
   const reasonInput = document.getElementById('reasonInput');
   const name = nameInput.value.trim();
@@ -610,16 +622,14 @@ function addClient() {
     return;
   }
 
-  const clients = loadClients();
-  clients.unshift({
+  await saveClient({
     name,
     reason: reasonInput.value.trim(),
     date: formatDate(),
     id: Date.now()
   });
 
-  saveClients(clients);
-  renderAll();
+  await renderAll();
 
   nameInput.value = '';
   reasonInput.value = '';
@@ -628,16 +638,10 @@ function addClient() {
   showToast(`${name} 已安葬。愿TA永不再来。`);
 }
 
-function deleteClient(index) {
-  const clients = loadClients();
-  if (index < 0 || index >= clients.length) return;
-
-  const name = clients[index].name;
-  clients.splice(index, 1);
-  saveClients(clients);
-  renderAll();
-
-  showToast(`${name} 已被掘坟移走。`);
+async function deleteClient(index) {
+  await removeClient(index);
+  await renderAll();
+  showToast('已被掘坟移走。');
 }
 
 document.getElementById('btnAdd').addEventListener('click', addClient);
